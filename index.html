@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf3ff">
+  <meta name="description" content="CBT-AI V3 — sistem Computer Based Test lokal.">
+  <title>CBT-AI V3 | Computer Based Test</title>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<section id="login">
+  <div class="hero">
+    <div class="brand"><div class="mark">C</div> CBT-AI</div>
+    <div><h1>Ujian digital yang lebih terstruktur.</h1><p>Kelola ujian, verifikasi pembayaran, dan pantau hasil belajar dalam satu sistem yang mudah digunakan.</p></div>
+    <small>CBT-AI · Computer Based Test System</small>
+  </div>
+  <div class="loginarea"><div class="loginbox">
+    <h2>Selamat datang</h2><p class="muted">Masuk untuk melanjutkan ke dashboard CBT-AI.</p>
+    <form id="loginForm">
+      <div class="field"><label>Masuk sebagai</label><select id="role"><option value="dosen">Dosen</option><option value="mahasiswa">Mahasiswa</option><option value="keuangan">Admin Keuangan</option></select></div>
+      <div class="field"><label>Nama pengguna</label><input id="username" required autocomplete="username" placeholder="Nama pengguna"></div>
+      <div class="field"><label>Kata sandi</label><input id="password" type="password" required autocomplete="current-password" placeholder="Kata sandi"></div>
+      <button class="btn primary full">Masuk ke Dashboard</button>
+    </form>
+    <p style="text-align:center;margin:15px 0 0"><button class="btn light full" id="showRegister" type="button">Daftar sebagai mahasiswa</button></p>
+    <div class="hint"><b>Akun demo</b><br>Dosen: dosen / dosen123<br>Mahasiswa: mahasiswa / mhs123<br>Admin: admin / admin123<br><small>Mode lokal: data disimpan di browser/perangkat ini.</small></div>
+  </div></div>
+</section>
+<section id="register" class="hidden" style="min-height:100vh;display:grid;place-items:center;padding:20px">
+  <div class="loginbox"><h2>Pendaftaran Mahasiswa</h2><p class="muted">Akun harus disetujui Admin Keuangan sebelum dapat digunakan.</p>
+    <form id="registerForm"><div class="field"><label>ID Mahasiswa</label><input name="id" required></div><div class="field"><label>Nama Lengkap</label><input name="name" required></div><div class="field"><label>Username</label><input name="username" required></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" required></div><button class="btn primary full">Kirim Pendaftaran</button></form>
+    <button class="btn outline full" id="backLogin" style="margin-top:10px">Kembali ke Login</button>
+  </div>
+</section>
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar"><div class="brand"><div class="mark">C</div> CBT-AI</div><div class="navlabel">Menu utama</div><nav id="nav"></nav>
+    <div class="sidebottom"><div class="person"><div class="avatar" id="avatar">U</div><div><strong id="personName">Pengguna</strong><small id="personRole">Peran</small></div></div>
+      <button class="btn outline full" id="backupData" type="button">Cadangkan Data</button>
+      <button class="btn outline full" id="restoreData" type="button" style="margin-top:8px">Pulihkan Data</button>
+      <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+      <button class="btn outline full" id="logout" style="margin-top:8px">Keluar dari akun</button>
+    </div>
+  </aside>
+  <main class="main"><header class="top"><div style="display:flex;gap:10px;align-items:center"><button id="menu" class="btn outline mobile">Menu</button><h3 id="title">Dashboard</h3></div><span id="rolePill" class="pill">PERAN</span></header><div id="content" class="content"></div></main>
+</div>
+<div id="modalroot"></div><div id="toastroot"></div>
+<script src="static/js/seed-data.js"></script>
+<script src="static/js/local-api.js"></script>
+<script src="static/js/app.js"></script>
+<script>
+  document.getElementById('backupData').addEventListener('click', () => {
+    const blob = new Blob([window.CBTLocalAPI.exportData()], {type:'application/json'});
+    const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href = url; a.download = 'cadangan-data-cbt-ai.json'; a.click(); URL.revokeObjectURL(url);
+  });
+  document.getElementById('restoreData').addEventListener('click', () => document.getElementById('restoreFile').click());
+  document.getElementById('restoreFile').addEventListener('change', async e => {
+    const file=e.target.files?.[0]; if(!file)return;
+    try { window.CBTLocalAPI.importData(await file.text()); alert('Data berhasil dipulihkan. Silakan login kembali.'); location.reload(); }
+    catch(err) { alert('Gagal memulihkan data: '+err.message); }
+    e.target.value='';
+  });
+</script>
+</body>
+</html>

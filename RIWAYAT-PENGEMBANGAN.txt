@@ -1,0 +1,16 @@
+RIWAYAT PENGEMBANGAN CBT-AI
+
+1. Versi awal
+   Teknologi: Python + Flask.
+   Sumber arsip: CBT-AI-V3-Web(2).zip.
+
+2. Versi terbaru
+   Teknologi: HTML + CSS + JavaScript + LocalStorage.
+   Sumber arsip: CBT-AI-V3-Web-HTML-LocalStorage-FIXED(1).zip.
+
+3. Publikasi
+   Website statis menggunakan versi HTML terbaru. Arsip Python dipertahankan
+   terpisah sebagai dokumentasi/jejak versi pengembangan sebelumnya.
+
+Catatan: Arsip ini menggabungkan dua ZIP sumber dalam satu folder utama.
+Kode sumber di dalam masing-masing versi tidak digabung atau diubah.
